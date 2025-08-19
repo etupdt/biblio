@@ -1,0 +1,97 @@
+<ion-app style="height:100vh">
+  <ion-toolbar>
+  </ion-toolbar>
+  <ion-content>
+    <ion-split-pane class="mobile" contentId="main-content">
+      <ion-menu menuId="menu" contentId="main-content" type="overlay">
+        <ion-header [translucent]="false">
+          <ion-toolbar>
+            <ion-title>Menu</ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <ion-item lines="none">
+          <ion-img
+            src="https://sedistrairealhopital.fr/wp-content/uploads/2024/02/logo-mnh-couleur-2-150x150.jpg" alt="">
+          </ion-img>
+          <ion-list-header>Pharmacie du Pont</ion-list-header>
+        </ion-item>
+        <ion-note>pharmacie.dupont@test.fr</ion-note>
+        <ion-content>
+          <ion-list id="menu-list">
+            <ion-menu-toggle auto-hide="false">
+              <ion-item
+              lines="none"
+              detail="false"
+            >
+                <ion-icon aria-hidden="true" slot="start" [ios]="'heart-outline'" [md]="'heart-sharp'"></ion-icon>
+                <ion-label>Déconnexion</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          </ion-list>
+          <ion-title >Filtres</ion-title>
+        </ion-content>
+      </ion-menu>
+      <ion-content id="main-content">
+        <ion-header [translucent]="false">
+          <ion-toolbar>
+            <ion-buttons slot="start">
+              <ion-menu-button auto-hide="true"></ion-menu-button>
+            </ion-buttons>
+            <ion-title>Bibliothèque Hopitaux Nancy</ion-title>
+            <!-- <ion-item slot="end">
+              <ion-icon
+                aria-hidden="true"
+                [src]="'assets/icon/caddy.svg'"
+              ></ion-icon>
+            </ion-item> -->
+          </ion-toolbar>
+        </ion-header>
+        <ion-router-outlet></ion-router-outlet>
+        <ion-tabs>
+          <ion-tab-bar slot="bottom">
+            <ion-tab-button
+              tab="VisiteurMenu"
+              class="{{ tabIndex === 0 ? 'ion-tab-button-selected' : '' }}"
+              (click)="setTabIndex(0)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+              </svg>
+              Recherche
+            </ion-tab-button>
+            <ion-tab-button
+              tab="VisiteurMenu"
+              class="{{ tabIndex === 1 ? 'ion-tab-button-selected' : '' }}"
+              (click)="setTabIndex(1)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+              </svg>
+              Nouveautés
+            </ion-tab-button>
+            <ion-tab-button
+              tab="VisiteurMenu"
+              class="{{ tabIndex === 2 ? 'ion-tab-button-selected' : '' }}"
+              (click)="setTabIndex(2)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-book" viewBox="0 0 16 16">
+                <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+              </svg>
+              Bibliothèque
+            </ion-tab-button>
+            <ion-tab-button
+              tab="VisiteurMenu"
+              class="{{ tabIndex === 3 ? 'ion-tab-button-selected' : '' }}"
+              (click)="setTabIndex(3)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+              </svg>
+              Compte
+            </ion-tab-button>
+          </ion-tab-bar>
+        </ion-tabs>
+      </ion-content>
+    </ion-split-pane>
+  </ion-content>
+</ion-app>

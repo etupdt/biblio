@@ -1,0 +1,86 @@
+
+@import '../../../styles/_variables.scss';
+
+ion-app {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: $color5;
+
+  ion-toolbar {
+    width: 100%;
+    --background: $color3;
+    position: absolute;
+    z-index: -10;
+  }
+
+  > ion-content {
+    max-width: 1400px;
+
+    ion-menu > ion-item {
+      padding-top: 70px;
+    }
+
+  }
+
+  app-footer {
+    margin-top:auto;
+    position: relative;
+    width: 100%;
+  }
+
+}
+
+ion-tabs {
+  background-color: $color3;
+}
+
+ion-tab-bar {
+  background-color: transparent;
+}
+
+ion-tab-button {
+  background-color: transparent;
+  --color-selected: none;
+}
+
+.ion-tab-button-selected {
+  color: $color5;
+}
+
+ion-header {
+
+  ion-toolbar {
+
+    background-color: $color3;
+
+    ion-title, ion-menu-button {
+      background-color: transparent;
+      color: $color5;
+      font-size: 1.5em;
+    }
+
+  }
+
+}
+
+.mobile {
+  display: none;
+}
+
+.desktop {
+  display: block;
+}
+
+@media screen and (min-width: 768px) {
+
+  .mobile {
+    display: block;
+  }
+
+  .desktop {
+    display: none;
+  }
+
+}
