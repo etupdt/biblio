@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  useFrontEndUrl: 'http://localhost:8100',
+  backendImage: 'http://localhost:8100/src/assets/',
 };
 
 /*
