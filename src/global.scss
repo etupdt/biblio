@@ -35,3 +35,46 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+body {
+    box-sizing: unset;
+}
+
+#site-title a, #site-description {
+    color: #2225d8;
+}
+
+div:page.hfeed {
+  border: 0;
+  font-family: inherit;
+  font-size: 100%;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+#branding hgroup {
+    margin: 0 7.6%;
+}
+
+input[type=text], input[type=password], input[type=email], input[type=url], input[type=number], textarea {
+    background: #fafafa;
+    -moz-box-shadow: inset 0 1px 1px rgba(0,0,0,0.1);
+    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.1);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+    color: #888;
+}
+
+app-home {
+  overflow-y: scroll;
+}
+
+ion-router-outlet {
+    background-color: #153cc6;
+    background-image: url("https://sedistrairealhopital.fr/wp-content/uploads/2015/03/bibliotheque-3.jpg");
+    background-position: left top;
+    background-size: auto;
+    background-repeat: repeat;
+    background-attachment: fixed;
+}
+
